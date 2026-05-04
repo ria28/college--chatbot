@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>College Chatbot</title>
+    <style>
+        body{
+            font-family: Arial;
+            background: #f4f4f4;
+            text-align: center;
+            margin-top: 50px;
+        }
+        .chatbox{
+            width: 400px;
+            margin: auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+        }
+        input{
+            width: 70%;
+            padding: 10px;
+        }
+        button{
+            padding: 10px;
+        }
+        #response{
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="chatbox">
+    <h2>College AI Chatbot</h2>
+    <input type="text" id="message" placeholder="Ask here...">
+    <button onclick="chatbot()">Send</button>
+
+    <div id="response"></div>
+</div>
+
+<script>
+function chatbot() {
+    let msg = document.getElementById("message").value.toLowerCase();
+    let reply = "";
+
+    if (msg == "admission") {
+        reply = "Admissions are open";
+    }
+    else if (msg == "fees") {
+        reply = "Fees details available";
+    }
+    else if (msg == "library") {
+        reply = "Library timing is 8 AM to 6 PM";
+    }
+    else if (msg == "exam") {
+        reply = "Exam schedule will be updated on college portal";
+    }
+    else if (msg == "lab") {
+        reply = "Computer lab available from 9 AM to 4 PM";
+    }
+    else if (msg == "placement") {
+        reply = "Placement cell provides training and campus drives";
+    }
+    else if (msg == "attendance") {
+        reply = "Minimum 75% attendance required";
+    }
+    else if (msg == "contact") {
+        reply = "Contact us at college@email.com";
+    }
+    else {
+        reply = "Sorry, I did not understand";
+    }
+
+    document.getElementById("response").innerHTML = reply;
+}
+</script>
+
+</body>
+</html>
